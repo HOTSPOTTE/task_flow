@@ -4,11 +4,16 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404
+from .models import Task
+from .forms import TaskForm
 
 # Create your views here.
 
 
 def register_view(request):
+
+    if request.user.is_authenticated:
+        return redirect('dashboard')
 
     if request.method == 'POST':
 
@@ -39,6 +44,10 @@ def register_view(request):
 
 
 def login_view(request):
+    
+    if request.user.is_authenticated:
+        return redirect('dashboard')
+
 
     if request.method == 'POST':
 
@@ -62,10 +71,6 @@ def login_view(request):
 def logout_view(request):
     logout(request)
     return redirect('login')
-
-@login_required
-def dashboard(request):
-    return render(request, 'dashboard.html')
 
 @login_required
 def dashboard(request):
@@ -173,3 +178,7 @@ def delete_task(request, id):
         'delete_task.html',
         {'task': task}
     )
+
+
+def home(request):
+    return render(request, 'home.html')

@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+
+{% block title %}
+TaskFlow
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="py-20">
+
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+
+        <!-- LEFT CONTENT -->
+        <div>
+
+            <span class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full text-sm font-semibold">
+
+                Productivity Simplified
+
+            </span>
+
+            <h1 class="text-5xl md:text-6xl font-bold text-gray-800 mt-6 leading-tight">
+
+                Manage Your Tasks
+                Like a Professional
+
+            </h1>
+
+            <p class="text-gray-500 text-lg mt-6 leading-relaxed">
+
+                TaskFlow helps individuals and teams organize,
+                track, and complete tasks efficiently through
+                a clean and intuitive dashboard.
+
+            </p>
+
+            <!-- CTA BUTTONS -->
+            <div class="flex flex-wrap gap-4 mt-10">
+
+                <a href="{% url 'register' %}"
+                   class="bg-indigo-600 text-white px-8 py-4 rounded-xl text-lg font-semibold shadow hover:bg-indigo-700 transition">
+
+                    Get Started
+
+                </a>
+
+                <a href="{% url 'login' %}"
+                   class="border border-gray-300 px-8 py-4 rounded-xl text-lg font-semibold hover:bg-gray-100 transition">
+
+                    Login
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="bg-white rounded-3xl shadow-2xl p-8">
+
+            <div class="space-y-6">
+
+                <!-- TASK CARD -->
+                <div class="border rounded-2xl p-4 flex justify-between items-center">
+
+                    <div>
+
+                        <h3 class="font-bold text-lg">
+                            Build Django Project
+                        </h3>
+
+                        <p class="text-gray-500">
+                            Due Tomorrow
+                        </p>
+
+                    </div>
+
+                    <span class="bg-yellow-100 text-yellow-700 px-4 py-2 rounded-full text-sm">
+
+                        Pending
+
+                    </span>
+
+                </div>
+
+                <!-- TASK CARD -->
+                <div class="border rounded-2xl p-4 flex justify-between items-center">
+
+                    <div>
+
+                        <h3 class="font-bold text-lg">
+                            Finish UI Design
+                        </h3>
+
+                        <p class="text-gray-500">
+                            Completed Today
+                        </p>
+
+                    </div>
+
+                    <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm">
+
+                        Completed
+
+                    </span>
+
+                </div>
+
+                <!-- TASK CARD -->
+                <div class="border rounded-2xl p-4 flex justify-between items-center">
+
+                    <div>
+
+                        <h3 class="font-bold text-lg">
+                            Team Meeting
+                        </h3>
+
+                        <p class="text-gray-500">
+                            Friday 10:00 AM
+                        </p>
+
+                    </div>
+
+                    <span class="bg-red-100 text-red-700 px-4 py-2 rounded-full text-sm">
+
+                        High Priority
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="py-20">
+
+    <div class="text-center mb-16">
+
+        <h2 class="text-4xl font-bold text-gray-800">
+
+            Why Choose TaskFlow?
+
+        </h2>
+
+        <p class="text-gray-500 mt-4 text-lg">
+
+            Everything you need to stay productive.
+
+        </p>
+
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+        <!-- FEATURE -->
+        <div class="bg-white p-8 rounded-2xl shadow">
+
+            <div class="text-4xl mb-4">
+                📋
+            </div>
+
+            <h3 class="text-2xl font-bold mb-4">
+                Task Management
+            </h3>
+
+            <p class="text-gray-500">
+
+                Create, update, organize, and manage all your tasks efficiently.
+
+            </p>
+
+        </div>
+
+        <!-- FEATURE -->
+        <div class="bg-white p-8 rounded-2xl shadow">
+
+            <div class="text-4xl mb-4">
+                📊
+            </div>
+
+            <h3 class="text-2xl font-bold mb-4">
+                Smart Dashboard
+            </h3>
+
+            <p class="text-gray-500">
+
+                Track completed, pending, and recent tasks through analytics.
+
+            </p>
+
+        </div>
+
+        <!-- FEATURE -->
+        <div class="bg-white p-8 rounded-2xl shadow">
+
+            <div class="text-4xl mb-4">
+                🔒
+            </div>
+
+            <h3 class="text-2xl font-bold mb-4">
+                Secure Access
+            </h3>
+
+            <p class="text-gray-500">
+
+                Authentication and protected routes keep your tasks private.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CTA SECTION -->
+<section class="bg-indigo-600 text-white rounded-3xl p-12 text-center mb-20">
+
+    <h2 class="text-4xl font-bold">
+
+        Start Managing Your Tasks Today
+
+    </h2>
+
+    <p class="mt-4 text-lg text-indigo-100">
+
+        Organize your workflow and boost productivity.
+
+    </p>
+
+    <div class="mt-8">
+
+        <a href="{% url 'register' %}"
+           class="bg-white text-indigo-600 px-8 py-4 rounded-xl text-lg font-bold hover:bg-gray-100 transition">
+
+            Create Free Account
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

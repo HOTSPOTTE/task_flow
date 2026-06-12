@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Tasks
+{% endblock %}
+
+{% block content %}
+
+<div class="flex justify-between items-center mb-8">
+
+    <h1 class="text-4xl font-bold">
+        My Tasks
+    </h1>
+
+    <a href="{% url 'create_task' %}"
+       class="bg-indigo-600 text-white px-6 py-3 rounded-xl">
+
+        + Add Task
+
+    </a>
+
+</div>
+
+<div class="bg-white rounded-2xl shadow overflow-hidden">
+
+    <table class="w-full">
+
+        <thead class="bg-gray-100">
+
+            <tr>
+
+                <th class="text-left p-4">Title</th>
+                <th class="text-left p-4">Priority</th>
+                <th class="text-left p-4">Status</th>
+                <th class="text-left p-4">Due Date</th>
+                <th class="text-left p-4">Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for task in tasks %}
+
+                <tr class="border-t">
+
+                    <td class="p-4">
+                        {{ task.title }}
+                    </td>
+
+                    <td class="p-4">
+                        {{ task.priority }}
+                    </td>
+
+                    <td class="p-4">
+                        {{ task.status }}
+                    </td>
+
+                    <td class="p-4">
+                        {{ task.due_date }}
+                    </td>
+
+                    <td class="p-4 flex gap-3">
+
+                        <a href="{% url 'edit_task' task.id %}"
+                           class="text-blue-600">
+
+                            Edit
+
+                        </a>
+
+                        <a href="{% url 'delete_task' task.id %}"
+                           class="text-red-600">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+
+                    <td colspan="5"
+                        class="p-8 text-center text-gray-500">
+
+                        No tasks available.
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

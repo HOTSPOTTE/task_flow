@@ -1,0 +1,239 @@
+```html
+{% extends 'base.html' %}
+
+{% block title %}
+Create Task
+{% endblock %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto">
+
+    <!-- PAGE HEADER -->
+    <div class="mb-8">
+
+        <h1 class="text-4xl font-bold text-gray-900">
+            Create New Task
+        </h1>
+
+        <p class="text-gray-600 mt-2">
+            Add a new task and stay organized.
+        </p>
+
+    </div>
+
+    <!-- FORM CARD -->
+    <form method="POST"
+          class="bg-white rounded-2xl shadow-lg p-8 space-y-6">
+
+        {% csrf_token %}
+
+        <!-- TITLE -->
+        <div>
+
+            <label class="block text-sm font-semibold text-gray-800 mb-2">
+
+                Task Title
+                <span class="text-red-600">*</span>
+
+            </label>
+
+            <input type="text"
+                   name="title"
+                   value="{{ form.title.value|default:'' }}"
+                   placeholder="Enter task title"
+                   class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-indigo-600 focus:outline-none transition"
+                   required>
+
+            {% if form.title.errors %}
+
+                <p class="text-red-600 text-sm mt-2">
+                    {{ form.title.errors.0 }}
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div>
+
+            <label class="block text-sm font-semibold text-gray-800 mb-2">
+
+                Description
+                <span class="text-red-600">*</span>
+
+            </label>
+
+            <textarea name="description"
+                      rows="5"
+                      placeholder="Enter task description..."
+                      class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-indigo-600 focus:outline-none transition resize-none"
+                      required>{{ form.description.value|default:'' }}</textarea>
+
+            {% if form.description.errors %}
+
+                <p class="text-red-600 text-sm mt-2">
+                    {{ form.description.errors.0 }}
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- DUE DATE -->
+        <div>
+
+            <label class="block text-sm font-semibold text-gray-800 mb-2">
+
+                Due Date
+                <span class="text-red-600">*</span>
+
+            </label>
+
+            <input type="date"
+                   name="due_date"
+                   value="{{ form.due_date.value|default:'' }}"
+                   class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-indigo-600 focus:outline-none transition"
+                   required>
+
+            {% if form.due_date.errors %}
+
+                <p class="text-red-600 text-sm mt-2">
+                    {{ form.due_date.errors.0 }}
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- PRIORITY + STATUS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- PRIORITY -->
+            <div>
+
+                <label class="block text-sm font-semibold text-gray-800 mb-2">
+
+                    Priority
+                    <span class="text-red-600">*</span>
+
+                </label>
+
+                <select name="priority"
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-indigo-600 focus:outline-none transition"
+                        required>
+
+                    <option value="">
+                        Select priority
+                    </option>
+
+                    <option value="High"
+                        {% if form.priority.value == 'High' %}
+                            selected
+                        {% endif %}
+                    >
+                        🔴 High
+                    </option>
+
+                    <option value="Medium"
+                        {% if form.priority.value == 'Medium' %}
+                            selected
+                        {% endif %}
+                    >
+                        🟡 Medium
+                    </option>
+
+                    <option value="Low"
+                        {% if form.priority.value == 'Low' %}
+                            selected
+                        {% endif %}
+                    >
+                        🟢 Low
+                    </option>
+
+                </select>
+
+                {% if form.priority.errors %}
+
+                    <p class="text-red-600 text-sm mt-2">
+                        {{ form.priority.errors.0 }}
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+            <!-- STATUS -->
+            <div>
+
+                <label class="block text-sm font-semibold text-gray-800 mb-2">
+
+                    Status
+                    <span class="text-red-600">*</span>
+
+                </label>
+
+                <select name="status"
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-indigo-600 focus:outline-none transition"
+                        required>
+
+                    <option value="">
+                        Select status
+                    </option>
+
+                    <option value="Pending"
+                        {% if form.status.value == 'Pending' %}
+                            selected
+                        {% endif %}
+                    >
+                        ⏳ Pending
+                    </option>
+
+                    <option value="Completed"
+                        {% if form.status.value == 'Completed' %}
+                            selected
+                        {% endif %}
+                    >
+                        ✅ Completed
+                    </option>
+
+                </select>
+
+                {% if form.status.errors %}
+
+                    <p class="text-red-600 text-sm mt-2">
+                        {{ form.status.errors.0 }}
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t">
+
+            <button type="submit"
+                    class="flex-1 bg-indigo-600 text-white font-semibold py-3 rounded-lg hover:bg-indigo-700 transition duration-200">
+
+                ✓ Save Task
+
+            </button>
+
+            <a href="{% url 'task_list' %}"
+               class="flex-1 bg-gray-200 text-gray-800 font-semibold py-3 rounded-lg text-center hover:bg-gray-300 transition duration-200">
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
+```
